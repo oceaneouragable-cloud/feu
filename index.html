@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Questionnaire - Feux de forêt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: red; /* FOND ROUGE DE LA PAGE */
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      background-color: white; /* pour que les questions restent lisibles */
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 32px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .question {
+      margin: 12px 0;
+    }
+
+    .question-title {
+      font-weight: bold;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .options {
+      margin-left: 12px;
+    }
+
+    .options label {
+      display: block;
+    }
+
+    .open-answer {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 6px;
+      margin-top: 4px;
+    }
+
+    .small-open {
+      width: 150px;
+      padding: 4px;
+      margin-top: 4px;
+    }
+
+    /* Jauge / barre de progression */
+    .progress-container {
+      margin: 0 auto 16px auto;
+      max-width: 900px;
+      padding: 8px 16px 0 16px;
+      box-sizing: border-box;
+    }
+
+    .progress-label {
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .progress-bar-outer {
+      width: 100%;
+      height: 16px;
+      background-color: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background-color: #4caf50; /* couleur de la jauge */
+      transition: width 0.2s ease;
+    }
+
+    .progress-text {
+      font-size: 13px;
+      margin-top: 4px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <!-- Jauge d'avancement -->
+  <div class="progress-container">
+    <div class="progress-label">Progression du questionnaire</div>
+    <div class="progress-bar-outer">
+      <div class="progress-bar-inner" id="progressBar"></div>
+    </div>
+    <div class="progress-text" id="progressText">0% complété – 0 / 25 questions</div>
+  </div>
+
+  <div class="page">
+    <h1>Questionnaire sur les feux de forêt</h1>
+
+    <!-- NIVEAU 1 -->
+    <h2>NIVEAU 1 — Connaissances simples / perception (Q1 à Q8)</h2>
+
+    <div class="question">
+      <span class="question-title">Q1. Es-tu déjà allé(e) en forêt ?</span>
+      <div class="options">
+        <label><input type="radio" name="q1" value="souvent"> Oui souvent</label>
+        <label><input type="radio" name="q1" value="parfois"> Oui parfois</label>
+        <label><input type="radio" name="q1" value="rarement"> Rarement</label>
+        <label><input type="radio" name="q1" value="jamais"> Jamais</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q2. As-tu déjà vu de la fumée, un feu ou un camion de pompiers en forêt ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q2" value="oui"> Oui</label>
+        <label><input type="radio" name="q2" value="non"> Non</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q3. D’après toi, un incendie de forêt est…</span>
+      <div class="options">
+        <label><input type="radio" name="q3" value="tres_rare"> Très rare</label>
+        <label><input type="radio" name="q3" value="assez_rare"> Assez rare</label>
+        <label><input type="radio" name="q3" value="assez_frequent"> Assez fréquent</label>
+        <label><input type="radio" name="q3" value="tres_frequent"> Très fréquent</label>
+        <label><input type="radio" name="q3" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q4. Un feu de forêt peut-il se produire dans cette région ?</span>
+      <div class="options">
+        <label><input type="radio" name="q4" value="oui"> Oui</label>
+        <label><input type="radio" name="q4" value="non"> Non</label>
+        <label><input type="radio" name="q4" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q5. Quand penses-tu qu’il y a le plus de risques de feux ?</span>
+      <div class="options">
+        <label><input type="radio" name="q5" value="ete"> En été</label>
+        <label><input type="radio" name="q5" value="printemps"> Au printemps</label>
+        <label><input type="radio" name="q5" value="hiver"> En hiver</label>
+        <label><input type="radio" name="q5" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q6. Selon toi, un feu de forêt avance…</span>
+      <div class="options">
+        <label><input type="radio" name="q6" value="tres_vite"> Très vite</label>
+        <label><input type="radio" name="q6" value="assez_vite"> Assez vite</label>
+        <label><input type="radio" name="q6" value="lentement"> Lentement</label>
+        <label><input type="radio" name="q6" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q7. Quel animal peut être touché par un feu ?</span>
+      <div class="options">
+        <label><input type="radio" name="q7" value="oiseaux"> Les oiseaux</label>
+        <label><input type="radio" name="q7" value="insectes"> Les insectes</label>
+        <label><input type="radio" name="q7" value="mammiferes"> Les mammifères</label>
+        <label><input type="radio" name="q7" value="tous"> Tous</label>
+        <label><input type="radio" name="q7" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q8. La forêt met-elle longtemps à repousser après un feu ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q8" value="oui"> Oui</label>
+        <label><input type="radio" name="q8" value="non"> Non</label>
+        <label><input type="radio" name="q8" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <!-- NIVEAU 2 -->
+    <h2>NIVEAU 2 — Compréhension des causes (Q9 à Q15)</h2>
+
+    <div class="question">
+      <span class="question-title">
+        Q9. Qu’est-ce qui peut déclencher un feu de forêt ? (plusieurs réponses)
+      </span>
+      <div class="options">
+        <label><input type="checkbox" name="q9_megot"> Mégot</label>
+        <label><input type="checkbox" name="q9_barbecue"> Barbecue</label>
+        <label><input type="checkbox" name="q9_foudre"> Foudre</label>
+        <label><input type="checkbox" name="q9_secheresse"> Sécheresse</label>
+        <label><input type="checkbox" name="q9_vehicules"> Véhicules</label>
+        <label><input type="checkbox" name="q9_ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q10. La majorité des feux sont causés par…</span>
+      <div class="options">
+        <label><input type="radio" name="q10" value="nature"> La nature</label>
+        <label><input type="radio" name="q10" value="humains"> Les humains</label>
+        <label><input type="radio" name="q10" value="animaux"> Les animaux</label>
+        <label><input type="radio" name="q10" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q11. Le vent peut-il aggraver un incendie ?</span>
+      <div class="options">
+        <label><input type="radio" name="q11" value="oui"> Oui</label>
+        <label><input type="radio" name="q11" value="non"> Non</label>
+        <label><input type="radio" name="q11" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q12. Le changement climatique influence-t-il les feux ?</span>
+      <div class="options">
+        <label><input type="radio" name="q12" value="oui"> Oui</label>
+        <label><input type="radio" name="q12" value="non"> Non</label>
+        <label><input type="radio" name="q12" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">Q13. L'humidité du sol a-t-elle un rôle ?</span>
+      <div class="options">
+        <label><input type="radio" name="q13" value="oui"> Oui</label>
+        <label><input type="radio" name="q13" value="non"> Non</label>
+        <label><input type="radio" name="q13" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q14. Un feu peut-il démarrer même sans flamme apparente ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q14" value="oui"> Oui</label>
+        <label><input type="radio" name="q14" value="non"> Non</label>
+        <label><input type="radio" name="q14" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q15. Les bouteilles ou morceaux de verre laissés en forêt peuvent…
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q15" value="rien"> Rien faire</label>
+        <label><input type="radio" name="q15" value="depart_feu"> Créer un départ de feu</label>
+        <label><input type="radio" name="q15" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <!-- NIVEAU 3 -->
+    <h2>NIVEAU 3 — Comportements & prévention (Q16 à Q21)</h2>
+
+    <div class="question">
+      <span class="question-title">Q16. Si tu vois une fumée en forêt, tu…</span>
+      <div class="options">
+        <label><input type="radio" name="q16" value="t_approches"> T’approches</label>
+        <label><input type="radio" name="q16" value="t_eloignes"> T’éloignes et alertes</label>
+        <label><input type="radio" name="q16" value="ignores"> Tu ignores</label>
+        <label><input type="radio" name="q16" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q17. Quel numéro faut-il appeler en cas de feu ?
+      </span>
+      <input class="small-open" type="text" name="q17_numero" placeholder="Numéro" />
+      <label style="margin-left:8px;">
+        <input type="checkbox" name="q17_ne_sais_pas"> Je ne sais pas
+      </label>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q18. Quel comportement est dangereux ? (plusieurs réponses)
+      </span>
+      <div class="options">
+        <label><input type="checkbox" name="q18_megot"> Jeter un mégot</label>
+        <label><input type="checkbox" name="q18_feu"> Faire un feu</label>
+        <label><input type="checkbox" name="q18_barbecue"> Faire un barbecue</label>
+        <label><input type="checkbox" name="q18_quad"> Aller en quad</label>
+        <label><input type="checkbox" name="q18_verre"> Laisser du verre</label>
+        <label><input type="checkbox" name="q18_aucun"> Aucun</label>
+        <label><input type="checkbox" name="q18_ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q19. Qui est responsable de la prévention ? (plusieurs réponses)
+      </span>
+      <div class="options">
+        <label><input type="checkbox" name="q19_etat"> L’État</label>
+        <label><input type="checkbox" name="q19_habitants"> Les habitants</label>
+        <label><input type="checkbox" name="q19_eleves"> Les élèves</label>
+        <label><input type="checkbox" name="q19_touristes"> Les touristes</label>
+        <label><input type="checkbox" name="q19_tout_le_monde"> Tout le monde</label>
+        <label><input type="checkbox" name="q19_ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q20. En tant que jeune, peux-tu aider à prévenir les feux ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q20" value="oui"> Oui</label>
+        <label><input type="radio" name="q20" value="non"> Non</label>
+        <label><input type="radio" name="q20" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q21. Le plus important pour éviter les feux est…
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q21" value="faire_attention"> Faire attention</label>
+        <label><input type="radio" name="q21" value="interdire"> Interdire</label>
+        <label><input type="radio" name="q21" value="informer"> Informer</label>
+        <label><input type="radio" name="q21" value="surveiller"> Surveiller</label>
+        <label><input type="radio" name="q21" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+    </div>
+
+    <!-- NIVEAU 4 -->
+    <h2>NIVEAU 4 — Analyse & territoire (Q22 à Q25)</h2>
+
+    <div class="question">
+      <span class="question-title">
+        Q22. Penses-tu que le risque est perçu de la même façon chez les habitants locaux, les touristes, les urbains ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q22" value="oui"> Oui</label>
+        <label><input type="radio" name="q22" value="non"> Non</label>
+        <label><input type="radio" name="q22" value="ne_sais_pas"> Je ne sais pas</label>
+      </div>
+      <div style="margin-top:6px;">
+        Si non → pourquoi ?<br />
+        <textarea class="open-answer" name="q22_pourquoi" rows="2" placeholder="Ta réponse ici..."></textarea>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q23. Dans ton pays / région d’origine, y a-t-il aussi des feux de forêt ?
+      </span>
+      <div class="options">
+        <label><input type="radio" name="q23" value="oui"> Oui</label>
+        <label><input type="radio" name="q23" value="non"> Non</label>
+        <label><input type="radio" name="q23" value="ne_sais_pas"> Je ne sais pas</label>
+        <label><input type="radio" name="q23" value="pas_zone_forestiere"> Je ne viens pas d’une zone forestière</label>
+      </div>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q24. Selon toi, quelle activité humaine augmente le plus le risque dans la forêt ?
+      </span>
+      <textarea class="open-answer" name="q24" rows="2" placeholder="Ta réponse ici..."></textarea>
+    </div>
+
+    <div class="question">
+      <span class="question-title">
+        Q25. Si tu devais donner un conseil à quelqu’un pour éviter un feu de forêt, ce serait…
+      </span>
+      <textarea class="open-answer" name="q25" rows="2" placeholder="Ta réponse ici..."></textarea>
+    </div>
+  </div>
+
+  <script>
+    // Script pour la jauge d'avancement
+    const questions = document.querySelectorAll('.question');
+    const totalQuestions = questions.length;
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+
+    function isQuestionAnswered(questionElement) {
+      const inputs = questionElement.querySelectorAll('input, textarea, select');
+      for (const input of inputs) {
+        if (input.type === 'radio' || input.type === 'checkbox') {
+          if (input.checked) {
+            return true;
+          }
+        } else {
+          if (input.value.trim() !== '') {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      questions.forEach(q => {
+        if (isQuestionAnswered(q)) {
+          answered++;
+        }
+      });
+
+      const percent = Math.round((answered / totalQuestions) * 100);
+      progressBar.style.width = percent + '%';
+      progressText.textContent = percent + '% complété – ' + answered + ' / ' + totalQuestions + ' questions';
+    }
+
+    // Ajout des écouteurs sur tous les champs
+    const allInputs = document.querySelectorAll('input, textarea, select');
+    allInputs.forEach(input => {
+      input.addEventListener('change', updateProgress);
+      input.addEventListener('input', updateProgress);
+    });
+
+    // Initialisation
+    updateProgress();
+  </script>
+</body>
+</html>
